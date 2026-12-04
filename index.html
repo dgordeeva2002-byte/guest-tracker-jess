@@ -111,7 +111,7 @@ function render(){
 const ARCHIVE_DAYS=3;
 async function purgeOld(){let list=await all();for(const g of list){if(g.checkout&&dateDiff(g.checkout)<=-ARCHIVE_DAYS)await remove(g.id)}}
 async function refresh(){await purgeOld();guests=await all();for(const g of guests){if(!g.createdAt&&!g.lastContactDate){g.createdAt=localDate();await save(g)}}render()}
-function openModal(){ $('overlay').classList.add('show');setTimeout(()=>$('name').focus(),100)}
+function openModal(){ $('overlay').classList.add('show')}
 function closeModal(){$('overlay').classList.remove('show');$('guestForm').reset();setNat('');$('guestId').value='';$('deleteBtn').style.display='none';$('formTitle').textContent='Add guest';$('yWrap').style.display='none'}
 function editGuest(id){let g=guests.find(x=>x.id===id);if(!g)return;$('guestId').value=g.id;$('name').value=g.name;setNat(g.nationality);$('room').value=g.room||'';$('gtype').checked=g.type==='DOM';$('checkin').value=g.checkin||'';$('checkout').value=g.checkout;$('notes').value=g.notes||'';$('formTitle').textContent='Edit guest';$('yWrap').style.display='flex';$('talkedYesterday').checked=(g.contactHistory||[]).includes(yesterday())||g.lastContactDate===yesterday();$('deleteBtn').style.display='block';openModal()}
 $('addBtn').onclick=()=>{closeModal();openModal()};$('closeModal').onclick=closeModal;$('cancelBtn').onclick=closeModal;
